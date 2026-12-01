@@ -1,6 +1,6 @@
 {
  "edition": "National news agencies of most countries, the big international agencies, and private, regional and specialist agencies worldwide",
- "updated": "2026-11-01",
+ "updated": "2026-12-01",
  "agencies": [
   {
    "id": 58,
@@ -12,16 +12,27 @@
    "ownership": "Private",
    "eana": false,
    "web": "https://www.afghanislamicpress.com",
-   "emails": [],
-   "phones": [],
-   "sources": [
+   "emails": [
     {
-     "t": "AIP: about us",
-     "u": "https://www.afghanislamicpress.com/en/page/2"
+     "label": "General",
+     "u": "info",
+     "d": "afghanislamicpress.com"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "Contacts could not be found; see the agency’s website.",
+   "phones": [
+    {
+     "label": "Switchboard",
+     "n": "+93 780 907 777"
+    }
+   ],
+   "sources": [
+    {
+     "t": "AIP: contact us",
+     "u": "https://afghanislamicpress.com/en/contact-us"
+    }
+   ],
+   "checked": "2026-12-01",
+   "note": "",
    "also": [
     "Pakistan"
    ]
@@ -140,7 +151,7 @@
      "u": "https://newsalliance.org/members/albanian-telegraphic-agency"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -198,7 +209,7 @@
      "u": "https://newsalliance.org/members/agència-de-notícies-andorrana"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -694,7 +705,7 @@
      "u": "https://newsalliance.org/members/state-news-agency-of-the-republic-of-azerbaijan"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -798,15 +809,24 @@
    "eana": false,
    "web": "https://bdnews24.com",
    "emails": [],
-   "phones": [],
-   "sources": [
+   "phones": [
     {
-     "t": "bdnews24.com: contact",
-     "u": "https://bdnews24.com/contact"
+     "label": "Front desk",
+     "n": "+880 2 5881 7131"
+    },
+    {
+     "label": "Newsroom",
+     "n": "+880 2 5881 7146"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "Contacts could not be found; see the agency’s website."
+   "sources": [
+    {
+     "t": "bdnews24.com: contact us",
+     "u": "https://bdnews24.com/contact-us"
+    }
+   ],
+   "checked": "2026-12-01",
+   "note": ""
   },
   {
    "id": 61,
@@ -1082,7 +1102,7 @@
      "u": "https://newsalliance.org/members/federal-news-agency"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -1494,16 +1514,22 @@
    "ownership": "Public / State",
    "eana": false,
    "web": "https://www.aib.media",
-   "emails": [],
+   "emails": [
+    {
+     "label": "General",
+     "u": "infoaiburkina",
+     "d": "gmail.com"
+    }
+   ],
    "phones": [],
    "sources": [
     {
      "t": "AIB: contact",
-     "u": "https://www.aib.media/contact/"
+     "u": "https://www.aib.media/?page_id=338"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "No phone number or email could be confirmed; see the agency’s website."
+   "checked": "2026-12-01",
+   "note": ""
   },
   {
    "id": 5,
@@ -1715,16 +1741,27 @@
    "ownership": "Public / State",
    "eana": false,
    "web": "https://atpe.td",
-   "emails": [],
-   "phones": [],
+   "emails": [
+    {
+     "label": "General",
+     "u": "atpelinfo",
+     "d": "gmail.com"
+    }
+   ],
+   "phones": [
+    {
+     "label": "Switchboard",
+     "n": "+235 86 34 10 10"
+    }
+   ],
    "sources": [
     {
      "t": "ATPE: contact",
-     "u": "https://atpe.td/contact/"
+     "u": "https://www.atpe.td/contact/"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "No phone number or email could be confirmed; see the agency’s website."
+   "checked": "2026-12-01",
+   "note": ""
   },
   {
    "id": 347,
@@ -1886,7 +1923,7 @@
      "u": "https://newsalliance.org/members/hrvatska-izvjestajna-novinska-agencija-croatian-news-agency"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -2731,16 +2768,22 @@
    "ownership": "Private",
    "eana": false,
    "web": "https://ghn.ge",
-   "emails": [],
+   "emails": [
+    {
+     "label": "General",
+     "u": "info",
+     "d": "ghn.ge"
+    }
+   ],
    "phones": [],
    "sources": [
     {
-     "t": "Wikipedia: GHN (news agency)",
-     "u": "https://en.wikipedia.org/wiki/GHN_(news_agency)"
+     "t": "GHN: contact",
+     "u": "https://www.ghn.ge/page/kontakti"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "No general email or phone could be confirmed; see the agency’s website."
+   "checked": "2026-12-01",
+   "note": ""
   },
   {
    "id": 127,
@@ -3196,7 +3239,7 @@
      "u": "https://newsalliance.org/members/athens-news-agency-macedonian-press-agency-s-a"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -4615,15 +4658,24 @@
    "eana": false,
    "web": "https://kaztag.kz",
    "emails": [],
-   "phones": [],
+   "phones": [
+    {
+     "label": "Almaty",
+     "n": "+7 727 261 19 24"
+    },
+    {
+     "label": "Astana",
+     "n": "+7 7172 50 24 38"
+    }
+   ],
    "sources": [
     {
      "t": "KazTAG: contacts",
      "u": "https://kaztag.kz/ru/contacts/"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "Contacts could not be found; see the agency’s website."
+   "checked": "2026-12-01",
+   "note": ""
   },
   {
    "id": 23,
@@ -4844,7 +4896,7 @@
      "u": "https://newsalliance.org/members/latvian-national-information-agency"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -5579,7 +5631,7 @@
      "u": "https://newsalliance.org/members/algemeen-nederlands-persbureau"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -5768,7 +5820,7 @@
      "u": "https://newsalliance.org/members/norsk-telegrambyra-as"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -6161,7 +6213,7 @@
      "u": "https://newsalliance.org/members/polska-agencja-prasowa"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -6193,7 +6245,7 @@
      "u": "https://newsalliance.org/members/lusa-agencia-de-noticias-de-portugal"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -6348,7 +6400,7 @@
      "u": "https://newsalliance.org/members/romanian-national-news-agency"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -7169,7 +7221,7 @@
      "u": "https://newsalliance.org/members/slovenska-tiskovna-agencija"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -8474,7 +8526,7 @@
      "u": "https://newsalliance.org/members/ukranian-national-news-agency"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
@@ -8724,7 +8776,7 @@
      "u": "https://newsalliance.org/members/the-press-association-limited"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2026-12-01",
    "note": ""
   },
   {
