@@ -56,7 +56,6 @@ function rows(){
   $("#rows").innerHTML = f.length ? f.map(x => `<tr>
     <td><b>${esc(x.name)}</b>
       <div class="small">${x.owner === "state" ? t.own_state : t.own_private}${x.structure_of ? ` · ${t.structure} ${esc(x.structure_of)}` : ""}</div>
-      ${x.email ? `<div class="small">${t.email}: <a href="mailto:${esc(x.email)}">${esc(x.email)}</a></div>` : ""}
       <div class="small show-m">${esc(x.address)}${x.sector ? ` · ${t.sector} ${x.sector}` : ""}</div></td>
     <td class="sec">${x.sector ?? "–"}</td>
     <td class="hide-m small">${esc(x.address)}</td>

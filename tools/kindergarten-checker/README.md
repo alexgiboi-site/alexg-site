@@ -3,7 +3,7 @@
 Not published (only `public/` is served). They generate `public/library/bucharest-kindergarten-checker/index.html`.
 
 - `build_data.py` – reads the official files and writes `kindergartens.json` (kept here so changes between updates can be compared).
-- `build_site_page.py` – assembles the page from `site_head.html`, `site_dicts.js`, `site_texts.js` and `site_logic.js`, with the data embedded.
+- `build_site_page.py` – assembles the page from `site_head.html`, `site_dicts.js`, `site_texts.js`, `site_texts_legal.js` (the reviewed wording on status, data reuse and limits, EN/IT/RO) and `site_logic.js`, with the data embedded.
 
 ## Rule
 
@@ -37,3 +37,7 @@ Then update the file dates in the `stamp` lines of `site_texts.js` (EN/IT/RO), r
 - ARACIP status: the name must match exactly one entry in the Bucharest preschool section of a register, and the network street must appear in the register address. Near-identical spellings are accepted only when street and house number both match. Name found only at another address: shown as a "possible match", no status assigned.
 - State units not in any register: shown as "not listed". The accredited register says state preschool education operating in 2006-2007 counts as accredited by law; the files can't confirm which units that covers.
 - Seismic risk: buildings linked by sector plus exact unit name (the file has no unit codes). No approximate matching, because similar names in the same sector are often different kindergartens.
+
+## Contact details
+
+No email addresses or phone numbers are stored or published: `build_data.py` doesn't read the network's email column, and `build_site_page.py` strips any email or phone number that appears inside a register address.

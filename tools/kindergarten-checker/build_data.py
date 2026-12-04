@@ -152,7 +152,7 @@ def load_registers(a):
 def load_network(path):
     df = pd.read_excel(path, header=3, dtype=str)
     need = ["Judet PJ", "Denumire PJ", "Cod SIIIR unitate", "Denumire lunga unitate", "Statut unitate",
-            "Localitate unitate", "Forma proprietate", "Strada", "Numar", "Email"]
+            "Localitate unitate", "Forma proprietate", "Strada", "Numar"]
     miss = [c for c in need if c not in df.columns]
     if miss:
         sys.exit(f"Network file columns missing: {miss}")
@@ -170,7 +170,6 @@ def load_network(path):
             owner="private" if n(r["Forma proprietate"]).startswith("PRIVAT") else "state",
             sector=int(m.group(1)) if m else None,
             street=street, number=num, address=(f"{street}, nr. {num}" if num else street),
-            email="" if pd.isna(r["Email"]) else str(r["Email"]).strip(),
         ))
     return units
 
