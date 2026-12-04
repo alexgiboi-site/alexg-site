@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bucharest Kindergarten Checker — Ion-Alexandru Giboi</title>
+<meta name="description" content="Every kindergarten in Bucharest's official school network, with its legal status in the ARACIP registers and the seismic risk class of its buildings. Official data only, and where to ask for what isn't public. In English, Italian and Romanian.">
+<link rel="canonical" href="https://alexgiboi.com/library/bucharest-kindergarten-checker/">
+<meta property="og:title" content="Bucharest Kindergarten Checker">
+<meta property="og:description" content="Legal status and building seismic risk for every kindergarten in Bucharest's official school network, from official files only. In English, Italian and Romanian.">
+<meta property="og:url" content="https://alexgiboi.com/library/bucharest-kindergarten-checker/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ion-Alexandru Giboi">
+<meta property="og:image" content="https://alexgiboi.com/library/bucharest-kindergarten-checker/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bucharest Kindergarten Checker, a tool built from official data on alexgiboi.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102A5C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/share.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --ink:#18212b; --muted:#5b6876; --line:#d4dbe2;
+  --accent:#1d5a86; --accent-ink:#ffffff;
+  --ok-bg:#e3f3e9; --ok:#1f6b42; --prov-bg:#fdf0d5; --prov:#7a5600; --nf-bg:#eceef2; --nf:#4b5563;
+  --su-bg:#e4eef9; --su:#2a5d8f; --wd-bg:#fbe5e5; --wd:#a12b2b;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161c; --surface:#18212a; --ink:#e7ecf1; --muted:#97a4b2; --line:#2b3743;
+    --accent:#6fb0dd; --accent-ink:#0c1620; color-scheme:dark;
+    --ok-bg:#163527; --ok:#8fd3ad; --prov-bg:#3a2f12; --prov:#f0cd7a; --nf-bg:#262f3a; --nf:#b7c1cc;
+    --su-bg:#18304a; --su:#9cc6ef; --wd-bg:#3e1c1c; --wd:#f2a3a3;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161c; --surface:#18212a; --ink:#e7ecf1; --muted:#97a4b2; --line:#2b3743;
+  --accent:#6fb0dd; --accent-ink:#0c1620; color-scheme:dark;
+  --ok-bg:#163527; --ok:#8fd3ad; --prov-bg:#3a2f12; --prov:#f0cd7a; --nf-bg:#262f3a; --nf:#b7c1cc;
+  --su-bg:#18304a; --su:#9cc6ef; --wd-bg:#3e1c1c; --wd:#f2a3a3;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.45}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:.01em;margin:0;text-wrap:balance}
+h2{font-size:28px;line-height:1.05}
+h3{font-size:20px}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1}
+header p{margin:0;max-width:72ch;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.small{font-size:13px;color:var(--muted)}
+.eyebrow{font:500 12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stamp{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);margin-top:4px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.story{grid-template-columns:1fr}}
+.story .card,.block{display:flex;flex-direction:column;gap:10px}
+.story p,.block p{margin:0;max-width:72ch}
+.block ul{margin:0;padding-left:20px;max-width:72ch}
+.block li{margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.stat b{display:block;font-family:var(--font-display);font-size:34px;line-height:1;color:var(--ink);margin-bottom:4px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;font-size:15px;max-width:none}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+@media (max-width:860px){.controls{grid-template-columns:1fr 1fr}.controls .qbox{grid-column:1/-1}}
+input[type=search],select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.tablewrap{border:1px solid var(--line);border-radius:6px;background:var(--surface);max-height:760px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--surface);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap;z-index:1}
+td b{font-weight:600}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:600}
+.accredited{background:var(--ok-bg);color:var(--ok)} .provisional{background:var(--prov-bg);color:var(--prov)}
+.not_found{background:var(--nf-bg);color:var(--nf)} .state_unlisted{background:var(--su-bg);color:var(--su)} .withdrawn{background:var(--wd-bg);color:var(--wd)}
+.cls{display:inline-block;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:700;margin-right:2px}
+.cRsI{background:#7f1d1d;color:#fff} .cRsII{background:#f8d7d7;color:#8a1c1c} .cRsIII{background:#fdf0d5;color:#7a5600} .cRsIV{background:#e3f3e9;color:#1f6b42} .cunclassified{background:var(--nf-bg);color:var(--nf)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.show-m{display:none}
+@media (max-width:640px){
+  .hide-m{display:none} .show-m{display:block}
+  table,tbody,tr,td{display:block;width:100%} thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:10px 12px} td{border:none;padding:3px 0} td.sec{display:none}
+}
+.missing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.missing .card h3{margin-bottom:6px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:6px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;max-width:80ch}
+footer{color:var(--muted);font-size:13px;max-width:90ch}
+.made{font-size:13.5px}
+.sitebar{background:#102A5C;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.sitebar>div{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.sitebar a.home{color:#fff;text-decoration:none;font-family:Georgia,serif;font-weight:700;font-size:19px}
+.sitebar a.lib{color:#F2B544;text-decoration:none;font-weight:600;padding:8px 0}
+.langbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+.langbar .lang{margin-left:auto}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{font:500 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.share{--share-accent:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><div>
+<a class="home" href="/">Alex Giboi</a>
+<a class="lib" href="/library/">← Library</a>
+</div></nav>
+<div class="wrap">
+<div class="langbar">
+  <div class="share" data-share></div>
+  <div class="lang" role="group" aria-label="Limba / Lingua / Language">
+    <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+    <button type="button" data-lang="it" aria-pressed="false">IT</button>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  </div>
+</div>
+<header>
+  <span class="eyebrow" data-t="eyebrow"></span>
+  <h1 data-t="h1"></h1>
+  <p data-t="lede"></p>
+  <div class="stamp" data-t="stamp"></div>
+</header>
+<section class="story">
+  <div class="card"><span class="eyebrow" data-t="whyEy"></span><h2 data-t="whyH"></h2><div data-t="why" data-html style="display:flex;flex-direction:column;gap:10px"></div></div>
+  <div class="card"><span class="eyebrow" data-t="useEy"></span><h2 data-t="useH"></h2><div data-t="use" data-html style="display:flex;flex-direction:column;gap:10px"></div></div>
+</section>
+
+<section class="block">
+  <h2 data-t="meaning_h"></h2>
+  <div class="stats" id="stats"></div>
+  <div class="notes">
+    <div class="note" data-t="meaning" data-html></div>
+    <div class="note" data-t="state_note" data-html></div>
+    <div class="note" data-t="notfound_note"></div>
+    <div class="note" data-t="wd_note" data-html></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2 data-t="seis_h"></h2>
+  <div class="stats" id="sstats"></div>
+  <div class="card block" data-t="seis_intro" data-html></div>
+</section>
+
+<section class="block" id="find">
+  <h2 data-t="list_h"></h2>
+  <div class="controls">
+    <div class="qbox"><label class="lbl" for="q" data-t="lbl_q"></label><input id="q" type="search" autocomplete="off" spellcheck="false"></div>
+    <div><label class="lbl" for="sector" data-t="th_sector"></label><select id="sector"></select></div>
+    <div><label class="lbl" for="status" data-t="lbl_status"></label><select id="status"></select></div>
+    <div><label class="lbl" for="seis" data-t="lbl_seis"></label><select id="seis"></select></div>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th data-t="th_name"></th><th data-t="th_sector"></th><th class="hide-m" data-t="th_addr"></th><th data-t="th_status"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block">
+  <h2 data-t="missing_h"></h2>
+  <p data-t="missing_intro"></p>
+  <div class="missing" id="missing"></div>
+</section>
+
+<section class="card block">
+  <h2 data-t="law_h"></h2>
+  <div data-t="law" data-html></div>
+  <pre id="template"></pre>
+</section>
+
+<section class="card block">
+  <h3 data-t="sources_h"></h3>
+  <div id="sources" class="small"></div>
+  <p class="small" data-t="method"></p>
+  <p class="small" data-t="report" data-html></p>
+</section>
+
+<footer><span data-t="disc"></span><br><span class="made" data-t="credit" data-html></span></footer>
+<div class="share" data-share="end"></div>
+</div>
+<script>
+const DATA = __DATA__;
