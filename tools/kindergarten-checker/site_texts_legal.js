@@ -81,7 +81,7 @@ const FINAL = {
   ss_unc:"cu clădiri neîncadrate, dar niciuna în clasa RsI sau RsII", ss_rs34:"cu toate clădirile în clasa RsIII sau RsIV",
   ss_nodata:"fără date în documentul ministerului", nodata_b:"Risc seismic: fără date în documentul ministerului",
   missing_h:"Ce nu găsiți aici și cui vă puteți adresa",
-  missing_intro:"Nu am găsit aceste informații publicate oficial pentru fiecare grădiniță, așa că nu apar în articol. Le puteți solicita direct:",
+  missing_intro:"Nu am găsit următoarele informații publicate oficial pentru fiecare grădiniță, așa că nu apar în articol, dar le puteți solicita direct:",
   m_fire_w:"Inspectoratul pentru Situații de Urgență „Dealul Spirii” București-Ilfov. Conform Legii nr. 198/2023, la grădinițele de stat autorizația trebuie obținută de autoritatea locală care deține clădirea (în București, de regulă, primăria de sector), căreia vă puteți adresa și dumneavoastră.",
   m_san_w:"Direcția de Sănătate Publică a Municipiului București (DSP București). Conform aceleiași legi, la grădinițele de stat și această autorizație trebuie obținută de autoritatea locală care deține clădirea.",
   m_seis_w:"Clasa de risc seismic apare în tabel, așa cum figurează în documentul ministerului. Pentru raportul de expertiză tehnică sau pentru clădirile neîncadrate, întrebați la grădiniță sau la autoritatea locală care deține clădirea.",
