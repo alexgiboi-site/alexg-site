@@ -9,8 +9,7 @@ import re
 CONTACT = re.compile(r"[,;]?\s*(?:[\w.+-]+@[\w-]+\.[\w.-]+|(?:tel\.?|fax|telefon)\s*:?\s*[\d\s./-]{6,}|\b0\d{2,3}[\s.]?\d{3}[\s.]?\d{3,4}\b)", re.I)
 def clean(s):
     return CONTACT.sub("", s).strip(" ,;")
-for u in data["units"]:          # no contact details on the public page
-    u.pop("email", None)
+for u in data["units"]:          # only institutional contacts (filtered in build_data.py)
     for p in u["possible"]:
         p["address"] = clean(p["address"])
 payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

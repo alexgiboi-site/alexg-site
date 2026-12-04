@@ -149,10 +149,48 @@ def load_registers(a):
     return regs
 
 
+# Contact details: only those that clearly belong to the institution are kept.
+# Landlines (021/031) are kept; mobiles are not (often a person's own number).
+# Emails are kept only if the part before @ is generic (office, contact, secretariat...)
+# or contains the kindergarten's name; anything that may name a person is dropped.
+GENERIC = re.compile(r"(office|contact|secretariat|info|administratie|admin|hello|gradinita|gradinit|gpp|gpn|kindergarten|kinder|scoala|school|liceul|director|inscrieri|kids|copii|montessori|education|educatie|sector|sectorul|bucuresti|buc|nr)")
+NAME_STOP = {"gradinita", "program", "prelungit", "normal", "saptamanal", "particulara", "nr", "cu", "si"}
+
+
+def institutional_phone(raw):
+    if raw is None or (isinstance(raw, float) and pd.isna(raw)):
+        return ""
+    digits = re.sub(r"\D", "", str(raw))
+    return str(raw).strip() if re.match(r"^(40)?0?(21|31)\d{7}$", digits) else ""
+
+
+def institutional_email(raw, unit_name, street=""):
+    if raw is None or (isinstance(raw, float) and pd.isna(raw)):
+        return ""
+    e = str(raw).strip()
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", e, re.I):
+        return ""
+    local = n(e.split("@")[0]).lower()
+    flat = re.sub(r"[^a-z0-9]", "", local)
+    toks = [t for t in re.findall(r"[a-z0-9]+", n(unit_name).lower()) if t not in NAME_STOP and (len(t) >= 4 or t.isdigit())]
+    if not (GENERIC.search(local) or any(t in flat for t in toks if not t.isdigit())
+            or (re.match(r"^(gr|gradi)", flat) and any(t in flat for t in toks if t.isdigit()))):
+        return ""
+    # Whatever is left after removing the kindergarten's name, generic words and digits
+    # may be a person's name (e.g. firstname_lastname70): drop the address in that case.
+    rest = flat
+    words = set(toks) | {w for w in re.findall(r"[a-z0-9]+", n(unit_name + " " + street).lower()) if len(w) >= 2}
+    for t in sorted(words, key=len, reverse=True):
+        rest = rest.replace(t, "")
+    rest = re.sub(r"\d+", "", GENERIC.sub("", rest))
+    rest = re.sub(r"^(gradinta|gradi|gr)|(gradinta|gradi|gr)$", "", rest)
+    return e if len(rest) < 5 else ""
+
+
 def load_network(path):
     df = pd.read_excel(path, header=3, dtype=str)
     need = ["Judet PJ", "Denumire PJ", "Cod SIIIR unitate", "Denumire lunga unitate", "Statut unitate",
-            "Localitate unitate", "Forma proprietate", "Strada", "Numar"]
+            "Localitate unitate", "Forma proprietate", "Strada", "Numar", "Telefon", "Email"]
     miss = [c for c in need if c not in df.columns]
     if miss:
         sys.exit(f"Network file columns missing: {miss}")
@@ -170,6 +208,8 @@ def load_network(path):
             owner="private" if n(r["Forma proprietate"]).startswith("PRIVAT") else "state",
             sector=int(m.group(1)) if m else None,
             street=street, number=num, address=(f"{street}, nr. {num}" if num else street),
+            phone=institutional_phone(r["Telefon"]),
+            email=institutional_email(r["Email"], r["Denumire lunga unitate"], street),
         ))
     return units
 

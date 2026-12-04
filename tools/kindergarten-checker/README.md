@@ -40,4 +40,4 @@ Then update the file dates in the `stamp` lines of `site_texts.js` (EN/IT/RO), r
 
 ## Contact details
 
-No email addresses or phone numbers are stored or published: `build_data.py` doesn't read the network's email column, and `build_site_page.py` strips any email or phone number that appears inside a register address.
+Only institutional contacts are published: landlines (021/031) and emails whose part before @ is generic (office, contact, secretariat…) or contains the kindergarten's name, as filtered in `build_data.py`. Mobile numbers and emails that may name a person are not stored or published. `build_site_page.py` also strips any email or phone number inside register addresses. Remove any contact on request.
