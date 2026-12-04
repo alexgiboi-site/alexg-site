@@ -64,7 +64,7 @@ const FINAL = {
  ro:{
   lede:"Toate grădinițele din rețeaua școlară oficială a Bucureștiului, cu situația fiecăreia în registrele ARACIP și clasa de risc seismic a clădirilor, așa cum apar în documentele publice oficiale. Articolul preia exclusiv date publice, fără alte surse și fără aprecieri personale. Ce nu este public nu apare aici, dar vă arăt unde și cum puteți cere informațiile.",
   stamp:"Date: rețeaua școlară 2025-2026 (8 oct. 2025) · registrele ARACIP (10 sept., 6 oct., 3 nov. 2026) · situația riscului seismic (10 nov. 2026)",
-  whyH:"De ce am realizat acest articol",
+  whyH:"Care este scopul acestui articol",
   why:"<p>Informațiile oficiale despre grădinițele din București sunt răspândite în mai multe documente publice: rețeaua școlară a Ministerului Educației, trei registre ARACIP și situația riscului seismic al clădirilor școlare, publicată de minister. Niciunul nu oferă imaginea completă pentru fiecare grădiniță.</p><p>Acest articol centralizează informațiile despre fiecare grădiniță din rețeaua oficială, din surse publice. Totul gândit ca o modalitate prin care părinții pot lua decizii bazate pe informații reale.</p>",
   useH:"Cum îl puteți folosi",
   use:"<p><b>Înainte de înscriere.</b> Căutați după nume sau adresă ori filtrați după sector, situația la ARACIP sau riscul seismic. Pentru fiecare grădiniță vedeți situația legală, numărul ordinului și clasa de risc seismic a fiecărei clădiri.</p><p><b>Cum cereți informații care nu sunt publicate.</b> Autorizațiile de securitate la incendiu și sanitare nu sunt publicate pentru fiecare grădiniță. Ultima parte a paginii arată cine le deține și oferă un model de cerere conform Legii nr. 544/2001. Calea cea mai rapidă rămâne să cereți grădiniței să vă arate autorizațiile.</p>",
