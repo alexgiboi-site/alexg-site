@@ -2,6 +2,14 @@
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
+
+  // Service cards preselect the matching topic in the form.
+  var topic = document.getElementById('cf-topic');
+  document.querySelectorAll('[data-topic]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (topic) topic.value = link.getAttribute('data-topic');
+    });
+  });
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
 
