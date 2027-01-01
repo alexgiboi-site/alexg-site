@@ -1,6 +1,6 @@
 {
  "edition": "National news agencies of most countries, the big international agencies, and private, regional and specialist agencies worldwide",
- "updated": "2026-12-01",
+ "updated": "2027-01-01",
  "agencies": [
   {
    "id": 58,
@@ -385,7 +385,7 @@
      "u": "https://armenpress.am/en/about"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2027-01-01",
    "note": ""
   },
   {
@@ -540,7 +540,7 @@
      "u": "https://www.aap.com.au/about/contact/"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2027-01-01",
    "note": ""
   },
   {
@@ -1019,7 +1019,7 @@
      "u": "https://www.belga.be/contact-us"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2027-01-01",
    "note": "Belga publishes its email addresses on its contact page."
   },
   {
@@ -2034,7 +2034,7 @@
      "u": "https://cna.org.cy/en/contact"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2027-01-01",
    "note": ""
   },
   {
@@ -2851,7 +2851,7 @@
      "u": "https://www.dpa.com/en/imprint/"
     }
    ],
-   "checked": "2026-11-01",
+   "checked": "2027-01-01",
    "note": ""
   },
   {
@@ -5060,7 +5060,7 @@
    "country": "Lithuania",
    "kind": "National news agency",
    "ownership": "Private",
-   "eana": false,
+   "eana": true,
    "web": "https://www.elta.lt",
    "emails": [],
    "phones": [],
@@ -5068,9 +5068,13 @@
     {
      "t": "Wikipedia: ELTA",
      "u": "https://en.wikipedia.org/wiki/ELTA"
+    },
+    {
+     "t": "EANA: General Assembly, 13 Nov 2026",
+     "u": "https://newsalliance.org/news/eana-expells-tass-elects-new-board-member-and-welcomes-new-member-agency"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2027-01-01",
    "note": "No contact page could be read; see the agency’s website."
   },
   {
@@ -6660,7 +6664,7 @@
      "u": "https://www.interfax.ru/contacts"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2027-01-01",
    "note": ""
   },
   {
@@ -6807,10 +6811,14 @@
     {
      "t": "TASS website",
      "u": "https://tass.com"
+    },
+    {
+     "t": "EANA: General Assembly, 13 Nov 2026",
+     "u": "https://newsalliance.org/news/eana-expells-tass-elects-new-board-member-and-welcomes-new-member-agency"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "The only contact page found dates from 2010, so its details are not listed. TASS’s membership of the European Alliance of News Agencies is suspended."
+   "checked": "2027-01-01",
+   "note": "The only contact page found dates from 2010, so its details are not listed. TASS was expelled from the European Alliance of News Agencies in November 2026."
   },
   {
    "id": 262,
@@ -7187,9 +7195,13 @@
     {
      "t": "TASR: English page",
      "u": "https://www.tasr.sk/english"
+    },
+    {
+     "t": "TASR NewsNow: about us",
+     "u": "https://newsnow.tasr.sk/about-us/"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2027-01-01",
    "note": ""
   },
   {
@@ -7235,15 +7247,24 @@
    "eana": false,
    "web": "https://sonna.so",
    "emails": [],
-   "phones": [],
+   "phones": [
+    {
+     "label": "General",
+     "n": "+252 1 852 000"
+    }
+   ],
    "sources": [
     {
      "t": "UNA-OIC member profile",
      "u": "https://una-oic.org/en/news_agencies/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D9%88%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%B5%D9%88%D9%86%D8%A7/"
+    },
+    {
+     "t": "UNA-OIC: Somalia",
+     "u": "https://una-oic.org/en/countries/somalia/"
     }
    ],
-   "checked": "2026-10-16",
-   "note": "Contacts could not be found; see the agency’s website."
+   "checked": "2027-01-01",
+   "note": "Phone number from the UNA-OIC directory; not confirmed on the agency’s own site."
   },
   {
    "id": 46,
@@ -7793,7 +7814,7 @@
      "u": "https://newsalliance.org/members/keystone-sda"
     }
    ],
-   "checked": "2026-10-16",
+   "checked": "2027-01-01",
    "note": ""
   },
   {
